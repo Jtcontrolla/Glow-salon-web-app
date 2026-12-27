@@ -1,33 +1,50 @@
-import { useSearchParams } from 'react-router-dom'
+import { useLocation, useSearchParams } from 'react-router-dom'
 import PageHeader from '../components/PageHeader'
 import BookingForm from '../components/BookingForm'
+import LoginRequired from '../components/LoginRequired'
 import { Clock, WhatsApp, Check } from '../components/Icons'
 import { whatsappLink } from '../data/salon'
+import { useAuth } from '../context/AuthContext'
 
 export default function BookAppointment() {
   const [params] = useSearchParams()
+  const { pathname, search } = useLocation()
+  const { user, loading } = useAuth()
+
+  let main
+  if (loading) {
+    main = <div className="booking-loading" role="status"><span className="spinner spinner-dark" aria-hidden /> Loading…</div>
+  } else if (!user) {
+    main = (
+      <LoginRequired
+        returnTo={pathname + search}
+        title={<>Log in to <em>book</em></>}
+        text="To book an appointment, please log in or create a free account. It only takes a minute, and you can keep track of your bookings."
+      />
+    )
+  } else {
+    main = <BookingForm key={user.id} initialService={params.get('service') || ''} />
+  }
 
   return (
     <>
       <PageHeader
         eyebrow="Book Appointment"
         title="Reserve your chair"
-        intro="Fill in the form below with your details and preferred time. We will confirm your appointment with you on WhatsApp."
+        intro="Choose your service and a time that suits you. Our team will confirm your appointment."
         image="/images/stylist-bw.jpg"
       />
 
       <section className="section">
         <div className="container booking-layout">
-          <div className="booking-main fade-up">
-            <BookingForm initialService={params.get('service') || ''} />
-          </div>
+          <div className="booking-main fade-up">{main}</div>
 
           <aside className="booking-aside fade-up" style={{ animationDelay: '120ms' }}>
             <h3>How it works</h3>
             <ol className="steps">
-              <li><span>1</span> Choose your service, date and time.</li>
-              <li><span>2</span> Send your request.</li>
-              <li><span>3</span> Confirm with us on WhatsApp.</li>
+              <li><span>1</span> Log in or create an account.</li>
+              <li><span>2</span> Choose your service, date and time.</li>
+              <li><span>3</span> We confirm your appointment.</li>
             </ol>
             <div className="aside-block">
               <h4><Clock width={18} height={18} /> Booking hours</h4>

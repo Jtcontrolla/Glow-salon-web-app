@@ -1,113 +1,53 @@
-// Sample services from the project brief (section 5).
-// Kept as plain data so it can later be loaded from Supabase instead.
+// Services now come from the Supabase `services` table (see src/lib/useServices.js).
+// This file only keeps the display helpers the website needs on top of that data.
 
+// Order the categories appear in on the site.
 export const categories = ['Hair Styling', 'Hair Treatment', 'Makeup', 'Nail Care']
 
-export const services = [
-  {
-    id: 'simple-braids',
-    category: 'Hair Styling',
-    name: 'Simple Braids',
-    description: 'Neat, classic braids that are light on the scalp and easy to maintain.',
-    price: 8000,
-    duration: '2 hours',
-    image: '/images/braids-closeup.jpg',
-  },
-  {
-    id: 'knotless-braids',
-    category: 'Hair Styling',
-    name: 'Knotless Braids',
-    description: 'Seamless, tension-free braids with a natural look that lasts for weeks.',
-    price: 15000,
-    duration: '4 hours',
-    image: '/images/braids-woman.jpg',
-    popular: true,
-  },
-  {
-    id: 'wig-installation',
-    category: 'Hair Styling',
-    name: 'Wig Installation',
-    description: 'Secure, flawless wig install with a natural hairline and custom styling.',
-    price: 10000,
-    duration: '1 hour',
-    image: '/images/afro.jpg',
-  },
-  {
-    id: 'wash-styling',
-    category: 'Hair Styling',
-    name: 'Hair Wash & Styling',
-    description: 'A refreshing wash, condition and blow-dry finished in the style you love.',
-    price: 5000,
-    duration: '1 hour',
-    image: '/images/treatment.jpg',
-  },
-  {
-    id: 'deep-conditioning',
-    category: 'Hair Treatment',
-    name: 'Deep Conditioning',
-    description: 'Intense moisture treatment that restores softness, shine and strength.',
-    price: 7000,
-    duration: '1 hour',
-    image: '/images/stylist-bw.jpg',
-  },
-  {
-    id: 'hair-relaxing',
-    category: 'Hair Treatment',
-    name: 'Hair Relaxing',
-    description: 'Gentle relaxer application with scalp protection for smooth, manageable hair.',
-    price: 8000,
-    duration: '1.5 hours',
-    image: '/images/portrait.jpg',
-  },
-  {
-    id: 'everyday-makeup',
-    category: 'Makeup',
-    name: 'Everyday Makeup',
-    description: 'A soft, polished look for work, brunch, photoshoots or a night out.',
-    price: 12000,
-    duration: '1 hour',
-    image: '/images/makeup-portrait.jpg',
-  },
-  {
-    id: 'bridal-makeup',
-    category: 'Makeup',
-    name: 'Bridal Makeup',
-    description: 'Long-wear, camera-ready glam for your big day, tailored to your skin tone.',
-    price: 50000,
-    duration: '2 hours',
-    image: '/images/makeup-brushes.jpg',
-    popular: true,
-  },
-  {
-    id: 'manicure',
-    category: 'Nail Care',
-    name: 'Manicure',
-    description: 'Shaping, cuticle care and polish for clean, beautifully groomed hands.',
-    price: 5000,
-    duration: '45 minutes',
-    image: '/images/nail-salon.jpg',
-  },
-  {
-    id: 'pedicure',
-    category: 'Nail Care',
-    name: 'Pedicure',
-    description: 'A relaxing foot soak, scrub and polish to leave your feet soft and fresh.',
-    price: 7000,
-    duration: '1 hour',
-    image: '/images/nail-salon.jpg',
-  },
-  {
-    id: 'gel-nails',
-    category: 'Nail Care',
-    name: 'Gel Nail Application',
-    description: 'Glossy, chip-resistant gel nails in your choice of colour or design.',
-    price: 10000,
-    duration: '1.5 hours',
-    image: '/images/nails.jpg',
-    popular: true,
-  },
-]
+// Services shown in the Home page "Popular services" preview (by slug).
+export const popularSlugs = ['knotless-braids', 'bridal-makeup', 'gel-nails']
 
-export const formatNaira = (amount) => `₦${amount.toLocaleString('en-NG')}`
+// Photos are part of the website, not the database: matched by slug, then by category.
+const imagesBySlug = {
+  'simple-braids': '/images/braids-closeup.jpg',
+  'knotless-braids': '/images/braids-woman.jpg',
+  'wig-installation': '/images/afro.jpg',
+  'wash-styling': '/images/treatment.jpg',
+  'deep-conditioning': '/images/stylist-bw.jpg',
+  'hair-relaxing': '/images/portrait.jpg',
+  'everyday-makeup': '/images/makeup-portrait.jpg',
+  'bridal-makeup': '/images/makeup-brushes.jpg',
+  manicure: '/images/nail-salon.jpg',
+  pedicure: '/images/nail-salon.jpg',
+  'gel-nails': '/images/nails.jpg',
+}
+const imagesByCategory = {
+  'Hair Styling': '/images/braids-woman.jpg',
+  'Hair Treatment': '/images/treatment.jpg',
+  Makeup: '/images/makeup-portrait.jpg',
+  'Nail Care': '/images/nails.jpg',
+}
 
-export const getServiceById = (id) => services.find((s) => s.id === id)
+export const formatNaira = (amount) => `₦${Number(amount).toLocaleString('en-NG')}`
+
+// 45 → "45 minutes", 60 → "1 hour", 90 → "1.5 hours", 240 → "4 hours"
+export function formatDuration(minutes) {
+  if (minutes < 60) return `${minutes} minutes`
+  const hours = minutes / 60
+  return `${Number.isInteger(hours) ? hours : hours.toFixed(1)} ${hours === 1 ? 'hour' : 'hours'}`
+}
+
+// Turn a database row into the shape the components use.
+export function toService(row) {
+  return {
+    id: row.slug,            // used in URLs, e.g. /book-appointment?service=knotless-braids
+    dbId: row.id,            // the services.id saved on a booking
+    category: row.category,
+    name: row.name,
+    description: row.description ?? '',
+    price: row.price_naira,
+    durationMinutes: row.duration_minutes,
+    duration: formatDuration(row.duration_minutes),
+    image: imagesBySlug[row.slug] || imagesByCategory[row.category] || '/images/interior.jpg',
+  }
+}

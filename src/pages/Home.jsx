@@ -2,10 +2,10 @@ import Button from '../components/Button'
 import ServiceCard from '../components/ServiceCard'
 import Reveal from '../components/Reveal'
 import { ArrowRight, Calendar, Clock, Heart, MapPin, Scissors, Shield, Sparkle, WhatsApp } from '../components/Icons'
-import { services } from '../data/services'
+import { popularSlugs } from '../data/services'
+import { useServices } from '../lib/useServices'
+import { ServiceCardSkeletons, LoadError } from '../components/ServiceStates'
 import { openingHours, salon, whatsappLink } from '../data/salon'
-
-const popular = services.filter((s) => s.popular)
 
 const highlights = [
   { icon: Scissors, title: 'Skilled Stylists', text: 'Trained hands for every texture' },
@@ -33,6 +33,10 @@ const reasons = [
 ]
 
 export default function Home() {
+  const { services, loading, error, retry } = useServices()
+  const popular = popularSlugs.map((slug) => services.find((s) => s.id === slug)).filter(Boolean)
+  const preview = popular.length ? popular : services.slice(0, 3)
+
   return (
     <>
       {/* Hero */}
@@ -78,8 +82,14 @@ export default function Home() {
           </div>
           <Button to="/services" variant="link">See all services <ArrowRight /></Button>
         </div>
-        <div className="container card-grid card-grid-3">
-          {popular.map((s) => <ServiceCard key={s.id} service={s} />)}
+        <div className="container">
+          {error ? (
+            <LoadError message={error} onRetry={retry} />
+          ) : (
+            <div className="card-grid card-grid-3">
+              {loading ? <ServiceCardSkeletons count={3} /> : preview.map((s) => <ServiceCard key={s.id} service={s} />)}
+            </div>
+          )}
         </div>
       </Reveal>
 

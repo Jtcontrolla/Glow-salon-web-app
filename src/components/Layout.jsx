@@ -1,19 +1,32 @@
 import { useEffect } from 'react'
-import { Outlet, useLocation } from 'react-router-dom'
+import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import Navbar from './Navbar'
 import Footer from './Footer'
 
 export default function Layout() {
-  const { pathname } = useLocation()
+  const { pathname, state } = useLocation()
+  const navigate = useNavigate()
+  const flash = state?.flash
 
   // Start each new page at the top.
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])
 
+  // Clear the message from history so it doesn't come back on refresh.
+  const dismissFlash = () => navigate(pathname, { replace: true, state: null })
+
   return (
     <>
       <Navbar />
+      {flash && (
+        <div className="flash" role="status">
+          <div className="container flash-inner">
+            <p>{flash}</p>
+            <button type="button" onClick={dismissFlash} aria-label="Dismiss message">Close</button>
+          </div>
+        </div>
+      )}
       <main key={pathname} className="page">
         <Outlet />
       </main>

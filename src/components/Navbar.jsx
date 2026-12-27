@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
 import Button from './Button'
 import { Menu, Close } from './Icons'
+import { useAuth } from '../context/AuthContext'
 
 export const navLinks = [
   { to: '/', label: 'Home' },
@@ -25,6 +26,8 @@ export function Logo({ light = false }) {
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const { user, firstName, isAdmin, loading, signOut } = useAuth()
+  const navigate = useNavigate()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10)
@@ -39,6 +42,14 @@ export default function Navbar() {
     return () => { document.body.style.overflow = '' }
   }, [open])
 
+  const handleLogOut = async () => {
+    setOpen(false)
+    await signOut()
+    navigate('/', { state: { flash: 'You have been logged out. See you soon!' } })
+  }
+
+  const navClass = ({ isActive }) => (isActive ? 'active' : '')
+
   return (
     <>
       <div className="topbar">Mon – Sat · 9 AM till evening · Lagos, Nigeria</div>
@@ -50,17 +61,52 @@ export default function Navbar() {
           <ul className={`nav-links ${open ? 'is-open' : ''}`} id="main-menu" onClick={(e) => e.target.closest('a') && setOpen(false)}>
             {navLinks.map((link) => (
               <li key={link.to}>
-                <NavLink to={link.to} end={link.to === '/'} className={({ isActive }) => (isActive ? 'active' : '')}>
-                  {link.label}
-                </NavLink>
+                <NavLink to={link.to} end={link.to === '/'} className={navClass}>{link.label}</NavLink>
               </li>
             ))}
+
+            {/* Account links inside the mobile menu */}
+            {!loading && (user ? (
+              <>
+                {isAdmin && <li className="nav-links-auth"><NavLink to="/admin" className={navClass}>Admin</NavLink></li>}
+                <li className="nav-links-auth"><NavLink to="/my-bookings" className={navClass}>My Bookings</NavLink></li>
+                <li className="nav-links-auth">
+                  <span className="nav-greeting">Hi, <strong>{firstName}</strong></span>
+                  <Button variant="outline" type="button" onClick={handleLogOut}>Log out</Button>
+                </li>
+              </>
+            ) : (
+              <>
+                <li className="nav-links-auth"><NavLink to="/login" className={navClass}>Log in</NavLink></li>
+                <li className="nav-links-auth"><NavLink to="/signup" className={navClass}>Sign up</NavLink></li>
+              </>
+            ))}
+
             <li className="nav-links-cta">
               <Button to="/book-appointment" variant="dark">Book Appointment</Button>
             </li>
           </ul>
 
-          <Button to="/book-appointment" variant="dark" className="navbar-cta">Book Appointment</Button>
+          {/* Account links on desktop */}
+          {!loading && (
+            <div className="nav-auth">
+              {user ? (
+                <>
+                  <span className="nav-greeting">Hi, <strong>{firstName}</strong></span>
+                  {isAdmin && <NavLink to="/admin" className={({ isActive }) => `nav-auth-link nav-admin-link ${isActive ? 'active' : ''}`}>Admin</NavLink>}
+                  <NavLink to="/my-bookings" className={({ isActive }) => `nav-auth-link ${isActive ? 'active' : ''}`}>My Bookings</NavLink>
+                  <Button variant="outline" type="button" className="btn-sm" onClick={handleLogOut}>Log out</Button>
+                </>
+              ) : (
+                <>
+                  <NavLink to="/login" className={({ isActive }) => `nav-auth-link ${isActive ? 'active' : ''}`}>Log in</NavLink>
+                  <Button to="/signup" variant="outline" className="btn-sm">Sign up</Button>
+                </>
+              )}
+            </div>
+          )}
+
+          <Button to="/book-appointment" variant="dark" className="navbar-cta">Book Now</Button>
 
           <button
             className="menu-toggle"
