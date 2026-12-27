@@ -1,0 +1,469 @@
+# Glow Salon — Project Brief & Requirements Document
+
+**Project Type:** Hair & Beauty Salon Website\
+**Project Version:** 1.0 (MVP)\
+**Business Location:** Lagos, Nigeria\
+**Technology:** React, JavaScript and Vite\
+**Database:** Supabase (planned for a future version)
+
+---
+
+## 1. Project Overview
+
+### Project Name
+
+**Glow Salon**
+
+### Project Goal
+
+Glow Salon is a hair and beauty salon based in Lagos, Nigeria. The goal is to build a simple, modern and mobile-friendly website that allows customers to discover the salon, explore available beauty services, view prices and request appointments online.
+
+The website will provide the salon with a professional online presence while making it easier for potential customers to understand its offerings and contact the business.
+
+Version 1 will focus on the frontend experience and a simple appointment request interface. It will not include database storage or user authentication.
+
+## 2. Target Users
+
+The website is designed for the following customer groups:
+
+1. **Young Women:** Students and young professionals looking for affordable and professional hair and beauty services.
+2. **Working Professionals:** Customers who want to explore salon services and request appointments conveniently.
+3. **Brides and Event Attendees:** People preparing for weddings, birthdays, parties and other special occasions.
+4. **Beauty Enthusiasts:** Individuals who regularly visit salons for hair styling, nail care and beauty treatments.
+
+### User Needs
+
+Customers should be able to:
+
+- Understand what services Glow Salon offers.
+- Check service prices before visiting.
+- Find information about the salon.
+- Submit an appointment request.
+- Contact the salon through WhatsApp or phone.
+
+---
+
+## 3. Website Pages and Requirements
+
+The website will contain five pages.
+
+### 3.1 Home Page
+
+**Route:** `/`
+
+Purpose: Introduce Glow Salon and encourage visitors to explore its services or request an appointment.
+
+Content and requirements:
+
+- Salon logo and navigation menu.
+- Hero section with an attractive headline and salon imagery.
+- Short introduction to Glow Salon.
+- Featured or popular salon services.
+- Call-to-action button: "Book an Appointment".
+- Short promotional section.
+- Footer containing contact information and navigation links.
+
+### 3.2 Services Page
+
+**Route:** `/services`
+
+Purpose: Display the salon's available services, prices and estimated durations.
+
+Content and requirements:
+
+- Page heading and short introduction.
+- Service categories.
+- Service names and descriptions.
+- Prices displayed in Nigerian Naira (₦).
+- Estimated duration for each service.
+- Booking button for customers interested in a service.
+
+Suggested service categories:
+
+- Hair Styling.
+- Hair Treatment.
+- Makeup.
+- Nail Care.
+
+### 3.3 Book Appointment Page
+
+**Route:** `/book-appointment`
+
+Purpose: Allow customers to submit an appointment request through a simple form.
+
+Content and requirements:
+
+- Booking page heading.
+- Short instructions.
+- Service selection.
+- Preferred appointment date.
+- Preferred appointment time.
+- Customer information fields.
+- Additional notes field.
+- Submit booking request button.
+- Basic form validation.
+- Confirmation message after successful form submission.
+
+**Important:** Version 1 will only demonstrate the booking request process on the frontend. Submitted bookings will not be saved to a database or permanently stored.
+
+### 3.4 About Page
+
+**Route:** `/about`
+
+Purpose: Introduce Glow Salon and communicate its brand identity.
+
+Content and requirements:
+
+- Introduction to Glow Salon.
+- Short brand story.
+- Salon mission and values.
+- Description of the salon's approach to customer service.
+- Salon imagery.
+
+### 3.5 Contact Page
+
+**Route:** `/contact`
+
+Purpose: Make it easy for customers to reach the salon.
+
+Content and requirements:
+
+- Salon phone number.
+- WhatsApp contact link.
+- Physical salon address.
+- Opening hours.
+- Location information.
+- Google Maps location or map embed (once the exact address is available).
+
+---
+
+## 4. Booking Form Requirements
+
+The appointment request form should collect the following information:
+
+| Field            | Input Type    | Required |
+| ---------------- | ------------- | -------- |
+| Full Name        | Text          | Yes      |
+| Phone Number     | Telephone     | Yes      |
+| Email Address    | Email         | No       |
+| Select Service   | Dropdown      | Yes      |
+| Preferred Date   | Date picker   | Yes      |
+| Preferred Time   | Time selector | Yes      |
+| Additional Notes | Textarea      | No       |
+
+### Booking Form Behaviour
+
+1. Customer opens the Book Appointment page.
+2. Customer fills in the required information.
+3. Customer selects their preferred service.
+4. Customer chooses a preferred date and time.
+5. Customer submits the form.
+6. The website validates the information.
+7. A success message appears confirming that the request was submitted.
+
+Example confirmation message:
+
+> Thank you for choosing Glow Salon! Your appointment request has been received. Please contact us via WhatsApp for further confirmation.
+
+Since bookings are not saved in Version 1, this is a frontend demonstration only and must not imply that the salon has actually received the request.
+
+---
+
+## 5. Sample Services and Pricing
+
+The following are sample prices for development and demonstration purposes. Actual salon prices can be updated later.
+
+| Category       | Service              | Price   | Duration   |
+| -------------- | -------------------- | ------- | ---------- |
+| Hair Styling   | Simple Braids        | ₦8,000  | 2 hours    |
+| Hair Styling   | Knotless Braids      | ₦15,000 | 4 hours    |
+| Hair Styling   | Wig Installation     | ₦10,000 | 1 hour     |
+| Hair Styling   | Hair Wash & Styling  | ₦5,000  | 1 hour     |
+| Hair Treatment | Deep Conditioning    | ₦7,000  | 1 hour     |
+| Hair Treatment | Hair Relaxing        | ₦8,000  | 1.5 hours  |
+| Makeup         | Everyday Makeup      | ₦12,000 | 1 hour     |
+| Makeup         | Bridal Makeup        | ₦50,000 | 2 hours    |
+| Nail Care      | Manicure             | ₦5,000  | 45 minutes |
+| Nail Care      | Pedicure             | ₦7,000  | 1 hour     |
+| Nail Care      | Gel Nail Application | ₦10,000 | 1.5 hours  |
+
+All prices should be clearly displayed using the ₦ currency symbol.
+
+---
+
+## 6. Opening Hours and Location
+
+### Business Location
+
+- **Business Name:** Glow Salon
+- **Country:** Nigeria
+- **City:** Lagos
+- **Street Address:** To be provided.
+
+For the first version, the website can display Lagos, Nigeria as the general business location. A specific address and map location should be added when confirmed.
+
+### Sample Opening Hours
+
+| Day       | Opening Hours     |
+| --------- | ----------------- |
+| Monday    | 9:00 AM – 6:00 PM |
+| Tuesday   | 9:00 AM – 6:00 PM |
+| Wednesday | 9:00 AM – 6:00 PM |
+| Thursday  | 9:00 AM – 6:00 PM |
+| Friday    | 9:00 AM – 6:00 PM |
+| Saturday  | 9:00 AM – 7:00 PM |
+| Sunday    | Closed            |
+
+These are sample business hours and can be adjusted to reflect the salon's actual schedule.
+
+---
+
+## 7. Technology Stack
+
+The project will use a simple frontend technology stack suitable for a beginner React project.
+
+| Technology         | Purpose                                                |
+| ------------------ | ------------------------------------------------------ |
+| React              | Frontend user interface                                |
+| JavaScript         | Application logic                                      |
+| Vite               | Development server and build tool                      |
+| CSS / Tailwind CSS | Website styling                                        |
+| React Router       | Navigation between website pages                       |
+| Supabase           | Planned future database and authentication integration |
+
+### Development Requirements
+
+- Build the application using React with JavaScript.
+- Use Vite to initialise and run the project.
+- Use React Router for page navigation.
+- Build reusable components such as the navbar, footer, service cards and booking form.
+- Ensure the website is responsive across mobile, tablet and desktop screens.
+- Use sample/static data for the service listings.
+- Keep the project structure organised and easy to maintain.
+
+### Future Supabase Integration
+
+Supabase will be introduced in a later version to support:
+
+- Database storage for appointment requests.
+- Customer authentication and login.
+- Persistent booking records.
+- Future booking management functionality.
+
+Supabase is not required for Version 1.
+
+---
+
+## 8. Features Included in Version 1
+
+The following features are within the agreed project scope:
+
+- Five website pages.
+- Responsive navigation.
+- Salon introduction and branding.
+- Services and pricing display.
+- Estimated service durations.
+- Frontend appointment request form.
+- Basic form validation.
+- Frontend booking confirmation message.
+- WhatsApp contact integration.
+- Salon contact information.
+- Opening hours display.
+- Salon images and visual content.
+- Responsive mobile and desktop layouts.
+
+---
+
+## 9. Features NOT Included in Version 1
+
+To keep the project simple, the following features are explicitly excluded:
+
+| Excluded Feature            | Explanation                                           |
+| --------------------------- | ----------------------------------------------------- |
+| Online Payments             | No payment gateway or checkout functionality.         |
+| Database Integration        | No Supabase or other database connection yet.         |
+| Booking Storage             | Appointment requests will not be saved permanently.   |
+| Customer Login              | No account registration or authentication.            |
+| Admin Dashboard             | No administrative interface.                          |
+| Booking Management          | No ability to manage, approve or cancel bookings.     |
+| Automated Notifications     | No automated email or SMS notifications.              |
+| Staff Management            | No staff accounts or scheduling.                      |
+| Booking Availability Engine | No automatic checking of available appointment slots. |
+
+---
+
+## 10. Version 1 Acceptance Criteria
+
+The project will be considered complete when:
+
+1. All five pages are implemented and accessible through the navigation.
+2. Customers can view all sample services, prices and durations.
+3. The booking form contains all specified fields.
+4. Required booking fields are validated.
+5. Submitting the form displays a confirmation message without saving the booking.
+6. WhatsApp and phone contact links work correctly.
+7. Opening hours and location information are displayed.
+8. The website works correctly on mobile, tablet and desktop.
+9. The application runs successfully using Vite.
+
+---
+
+## 11. Future Development (Version 2)
+
+The following improvements may be considered after Version 1:
+
+- Supabase database integration.
+- Persistent appointment booking.
+- Customer registration and login.
+- Admin dashboard for salon staff.
+- Appointment approval and management.
+- Automated booking notifications.
+- Real-time appointment availability.
+
+These are future improvements and should not delay the completion of Version 1.
+
+---
+
+## Final Project Summary
+
+Glow Salon is a beginner-friendly React website project designed to give a Lagos-based hair and beauty salon a professional online presence.
+
+The first version will focus on presenting the business, displaying services and prices, providing contact information and demonstrating a simple appointment request experience.
+
+**Development priority:** Build the frontend first, keep the architecture organised, and leave room for Supabase integration in the future.
+
+
+
+# **Glow Salon — Frontend Build Plan (Version 1)**
+
+**Technology:** React + JavaScript + Vite\
+**Scope:** Frontend only. No database or authentication.
+
+## **1. Pages and Sections**
+
+### **1. Home (**`/`**)**
+
+Build sections in this order:
+
+1. **Navbar** – Logo, navigation links and Book Appointment button.
+2. **Hero Section** – Main headline, short introduction, salon image and booking CTA.
+3. **Featured Services** – Display 3–4 popular services with prices.
+4. **About Preview** – Short introduction to the salon.
+5. **Why Choose Us** – Highlight service quality, comfort and professionalism.
+6. **Booking CTA** – Encourage visitors to book an appointment.
+7. **Footer** – Contact information and useful links.
+
+### **2. Services (**`/services`**)**
+
+1. Navbar.
+2. Page hero – Services heading and introduction.
+3. Service categories – Hair Styling, Hair Treatment, Makeup and Nail Care.
+4. Service cards – Service name, description, price and duration.
+5. Booking CTA.
+6. Footer.
+
+### **3. Book Appointment (**`/book-appointment`**)**
+
+1. Navbar.
+2. Page heading – Short booking introduction.
+3. Booking form – Customer details, service selection, preferred date, preferred time and additional notes.
+4. Submit button.
+5. Frontend validation and confirmation message.
+6. Footer.
+
+### **4. About (**`/about`**)**
+
+1. Navbar.
+2. Page hero – About Glow Salon heading and image.
+3. Our Story – Introduction to the business.
+4. Mission and Values.
+5. Why Choose Glow Salon.
+6. Booking CTA.
+7. Footer.
+
+### **5. Contact (**`/contact`**)**
+
+1. Navbar.
+2. Page heading – Contact Glow Salon.
+3. Contact information – Phone and WhatsApp.
+4. Location – Lagos address and map placeholder.
+5. Opening hours.
+6. Footer.
+
+## **2. Shared Components**
+
+Build these components once and reuse them across the website.
+
+| Component   | Purpose                                                 |
+| ----------- | ------------------------------------------------------- |
+| Navbar      | Logo, navigation and booking button.                    |
+| Footer      | Contact details, opening hours and navigation links.    |
+| ServiceCard | Displays service name, price, duration and description. |
+| BookingForm | Collects customer appointment information.              |
+| Button      | Reusable buttons and calls to action.                   |
+| PageHeader  | Consistent page titles and introductions.               |
+
+## **3. Recommended Build Order**
+
+Follow this sequence to avoid building components multiple times.
+
+1. **Project Setup**
+
+   Create the React + Vite project, install dependencies and configure React Router.
+2. **Global Layout**
+
+   Set up global styling, fonts, colours and responsive layout.
+3. **Shared Components**
+
+   Build Navbar, Footer, Button, PageHeader and ServiceCard.
+4. **Services Page**
+
+   Build service categories and service cards using sample data.
+5. **Home Page**
+
+   Build the hero, featured services, about preview and booking CTA.
+6. **About Page**
+
+   Build the story, mission, values and introduction sections.
+7. **Contact Page**
+
+   Add contact details, location and opening hours.
+8. **Booking Page**
+
+   Build the form, validation and frontend confirmation state.
+9. **Final Testing**
+
+   Test navigation, form interactions, responsiveness and page layouts.
+
+## **4. Final Project Structure**
+
+Your frontend should follow this general structure:
+
+```
+glow-salon/
+├── public/
+│   └── images/
+├── src/
+│   ├── components/
+│   │   ├── Navbar
+│   │   ├── Footer
+│   │   ├── Button
+│   │   ├── PageHeader
+│   │   ├── ServiceCard
+│   │   └── BookingForm
+│   ├── pages/
+│   │   ├── Home
+│   │   ├── Services
+│   │   ├── BookAppointment
+│   │   ├── About
+│   │   └── Contact
+│   ├── data/
+│   │   └── services
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+├── index.html
+└── package.json
+```
+
+**Development principle:** Build reusable components first, then assemble the pages. Keep all service information in sample data so it can easily be connected to Supabase in a future version.
