@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
 
-// Values come from .env.local (never commit that file).
+// Values come from .env.local on your computer, and from the project's
+// Environment Variables on Vercel (never commit real keys).
 // Vite only exposes variables that start with VITE_ to the browser.
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
 const supabasePublishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
@@ -8,7 +9,7 @@ const supabasePublishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
 if (!supabaseUrl || !supabasePublishableKey) {
   console.warn(
     'Supabase is not configured yet. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY ' +
-      'to .env.local, then restart the dev server.',
+      'to .env.local (or to Vercel → Settings → Environment Variables), then restart or redeploy.',
   )
 }
 
