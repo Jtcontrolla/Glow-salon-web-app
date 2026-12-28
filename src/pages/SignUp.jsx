@@ -91,12 +91,12 @@ export default function SignUp() {
         <FormAlert message={formError} />
         <div className="field">
           <label htmlFor="fullName">Full name</label>
-          <input type="text" autoComplete="name" placeholder="e.g. Adaeze Okafor" {...field('fullName')} />
+          <input type="text" autoComplete="name" maxLength={100} placeholder="e.g. Adaeze Okafor" {...field('fullName')} />
           <FieldError name="fullName" errors={errors} />
         </div>
         <div className="field">
           <label htmlFor="phone">Phone number</label>
-          <input type="tel" autoComplete="tel" placeholder="0803 123 4567" {...field('phone')} />
+          <input type="tel" autoComplete="tel" maxLength={30} placeholder="0803 123 4567" {...field('phone')} />
           <FieldError name="phone" errors={errors} />
         </div>
         <div className="field">

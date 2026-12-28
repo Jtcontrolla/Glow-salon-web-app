@@ -53,8 +53,8 @@ begin
   insert into public.profiles (id, full_name, phone)
   values (
     new.id,
-    new.raw_user_meta_data ->> 'full_name',
-    new.raw_user_meta_data ->> 'phone'
+    left(new.raw_user_meta_data ->> 'full_name', 100),
+    left(new.raw_user_meta_data ->> 'phone', 30)
   )
   on conflict (id) do nothing;
   return new;
@@ -163,11 +163,30 @@ alter table public.services enable row level security;
 alter table public.bookings enable row level security;
 
 -- Table access for the website's API roles (RLS still filters the rows).
+-- Supabase grants ALL (including TRUNCATE, which RLS doesn't check) by
+-- default, so start from nothing and add back only what the site uses.
+revoke all on public.profiles, public.services, public.bookings from anon, authenticated;
 grant select                         on public.services to anon, authenticated;
 grant insert, update, delete         on public.services to authenticated;
-grant select, update                 on public.profiles to authenticated;
-grant select, insert, update         on public.bookings to authenticated;
-grant execute on function public.is_admin() to authenticated;
+grant select                         on public.profiles to authenticated;
+grant update (full_name, phone)      on public.profiles to authenticated;
+grant select, insert                 on public.bookings to authenticated;
+grant update (status)                on public.bookings to authenticated;
+
+-- Functions: only signed-in users may call is_admin(); the trigger
+-- functions only run automatically, so nobody may call them directly.
+revoke execute on function public.is_admin()             from public, anon;
+grant  execute on function public.is_admin()             to authenticated;
+revoke execute on function public.handle_new_user()      from public, anon, authenticated;
+revoke execute on function public.protect_profile_role() from public, anon, authenticated;
+
+-- Size limits, so nobody can fill the database with huge text.
+alter table public.profiles drop constraint if exists profiles_full_name_length;
+alter table public.profiles add  constraint profiles_full_name_length check (char_length(full_name) <= 100);
+alter table public.profiles drop constraint if exists profiles_phone_length;
+alter table public.profiles add  constraint profiles_phone_length     check (char_length(phone) <= 30);
+alter table public.bookings drop constraint if exists bookings_notes_length;
+alter table public.bookings add  constraint bookings_notes_length     check (char_length(notes) <= 1000);
 
 
 -- ---- profiles ------------------------------------------------------------

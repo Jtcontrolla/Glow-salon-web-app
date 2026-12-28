@@ -240,13 +240,13 @@ export default function BookingForm({ initialService = '' }) {
         <legend>Your details</legend>
         <div className="field">
           <label htmlFor="fullName">Full name <span className="req">*</span></label>
-          <input type="text" autoComplete="name" placeholder="e.g. Adaeze Okafor" {...field('fullName')} />
+          <input type="text" autoComplete="name" maxLength={100} placeholder="e.g. Adaeze Okafor" {...field('fullName')} />
           <FieldError name="fullName" errors={errors} />
         </div>
         <div className="field-row">
           <div className="field">
             <label htmlFor="phone">Phone number <span className="req">*</span></label>
-            <input type="tel" autoComplete="tel" placeholder="0803 123 4567" {...field('phone')} />
+            <input type="tel" autoComplete="tel" maxLength={30} placeholder="0803 123 4567" {...field('phone')} />
             <FieldError name="phone" errors={errors} />
           </div>
           <div className="field">
@@ -315,7 +315,7 @@ export default function BookingForm({ initialService = '' }) {
         </div>
         <div className="field">
           <label htmlFor="notes">Notes <span className="optional">(optional)</span></label>
-          <textarea rows={4} placeholder="Hair length, colour preferences, event date…" {...field('notes')} />
+          <textarea rows={4} maxLength={1000} placeholder="Hair length, colour preferences, event date…" {...field('notes')} />
         </div>
       </fieldset>
 

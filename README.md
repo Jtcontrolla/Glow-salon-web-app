@@ -17,8 +17,8 @@ Website for Glow Salon, a hair and beauty salon in Lagos, Nigeria. Built with Re
 
 1. Create a Supabase project.
 2. In the SQL Editor, run `supabase/schema.sql` (tables, security rules and starting services).
-   If your database was created before the My Bookings update, also run
-   `supabase/migrations/002_my_bookings_and_time_slots.sql`.
+   If your database was created earlier, also run the files in `supabase/migrations/`
+   in order (`002_…`, then `003_…`).
 3. Copy `.env.example` to `.env.local` and fill in your Project URL and publishable key.
    `.env.local` is git-ignored, so your keys are never uploaded.
 4. To make yourself an admin, sign up on the site, then run in the SQL Editor:
